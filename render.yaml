@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: dron-altitude-monitor
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
