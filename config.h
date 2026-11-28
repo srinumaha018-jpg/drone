@@ -13,30 +13,44 @@
 
 // Battery Voltage Sensor (ADC pin via voltage divider, e.g. 3S LiPo 12.6V max)
 #define VOLTAGE_PIN 34
-#define VOLTAGE_DIVIDER_RATIO 5.0f   // Adjust to match your resistor divider (e.g. 30k / 7.5k -> 5.0)
+#define VOLTAGE_DIVIDER_RATIO 5.0f
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 #define BATTERY_WARNING_VOLTS 11.6f
+#define BATTERY_CRITICAL_VOLTS 11.1f
 
-// LDR Sensor & LED Relay
-#define LDR_PIN 35                   // Analog LDR module (higher/lower depending on module; threshold below)
-#define LDR_DARK_THRESHOLD 1500      // Below this ADC value = dark ("no light") -> turn ON relay
-#define LED_RELAY_PIN 26             // Relay control pin for drone LEDs
-#define RELAY_ACTIVE_HIGH true       // Set false if your relay module is active-LOW
+// Battery Current Sensor (e.g., ACS712-30A / INA analog output on GPIO 33)
+// Set HAS_CURRENT_SENSOR true once wired; when false, ESP32 reports current_valid=false
+#define HAS_CURRENT_SENSOR false
+#define CURRENT_PIN 33
+#define CURRENT_ZERO_V 1.65f
+#define CURRENT_V_PER_AMP 0.066f
+
+// Analog Temperature Sensor (optional, e.g., LM35/TMP36 on GPIO 36)
+// Set HAS_TEMP_SENSOR true once wired; when false, ESP32 reports temperature_c=null
+#define HAS_TEMP_SENSOR false
+#define TEMP_PIN 36
+#define TEMP_THRESHOLD_C 55.0f
+
+// LDR Sensor & Two-Channel Relay
+#define LDR_PIN 35
+#define LDR_DARK_THRESHOLD 1500
+#define RELAY_1_PIN 26
+#define RELAY_2_PIN 13
+#define RELAY_ACTIVE_HIGH true
 
 // Fire / Heat Sensor, Buzzer & Status LEDs
-#define FIRE_SENSOR_PIN 27           // Digital flame/heat sensor (usually LOW when fire/heat detected)
-#define FIRE_ACTIVE_LOW true         // Set false if your fire sensor outputs HIGH on heat
-#define BUZZER_PIN 25                // Active buzzer pin
-#define RED_LED_PIN 14               // Red alert LED
-#define GREEN_LED_PIN 12             // Green safe LED
+#define FIRE_SENSOR_PIN 27
+#define FIRE_ACTIVE_LOW true
+#define BUZZER_PIN 25
+#define RED_LED_PIN 14
+#define GREEN_LED_PIN 12
 
 // MQ Air Quality / Smoke Sensor (e.g., MQ-2 / MQ-135)
-#define MQ_SENSOR_PIN 32             // Analog output of MQ sensor
+#define MQ_SENSOR_PIN 32
 
-// Optional Render / Express Backend Sync
-// Example: "https://dron-altitude-monitor.onrender.com" (no trailing slash)
-#define BACKEND_BASE_URL ""
+// Render / Express Backend Sync
+#define BACKEND_BASE_URL "https://drone-78an.onrender.com"
 #define BACKEND_API_KEY ""
 #define DEVICE_ID "esp32-drone-1"
 #define CLOUD_PUSH_INTERVAL_MS 1000
