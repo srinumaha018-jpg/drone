@@ -20,10 +20,12 @@ const DEFAULT_TEMP_THRESHOLD_C = 55.0;
 app.use(cors());
 app.use(express.json());
 
-// Only ONE switch for Heat Sensor and ONE switch for LDR Sensor
+// Only ONE switch for Heat Sensor and ONE switch for LDR Sensor, plus Relay bulb toggles
 let controlState = {
   heat_sensor_enabled: true,
   ldr_sensor_enabled: true,
+  relay_1_manual: false,
+  relay_2_manual: false,
 };
 
 let settings = {
@@ -269,6 +271,10 @@ app.get('/api/telemetry/latest', (_req, res) => {
     ...latestTelemetry,
     heat_sensor_enabled: controlState.heat_sensor_enabled,
     ldr_sensor_enabled: controlState.ldr_sensor_enabled,
+    relay_1_manual: controlState.relay_1_manual,
+    relay_2_manual: controlState.relay_2_manual,
+    relay_1: latestTelemetry.relay_1 || controlState.relay_1_manual,
+    relay_2: latestTelemetry.relay_2 || controlState.relay_2_manual,
     settings,
     online: isOnline,
   });
@@ -283,7 +289,14 @@ app.get('/api/control', (_req, res) => {
 });
 
 app.post('/api/control', (req, res) => {
-  const { heat_sensor_enabled, ldr_sensor_enabled, battery_capacity_ah, temp_threshold_c } = req.body || {};
+  const {
+    heat_sensor_enabled,
+    ldr_sensor_enabled,
+    relay_1_manual,
+    relay_2_manual,
+    battery_capacity_ah,
+    temp_threshold_c,
+  } = req.body || {};
 
   if (typeof heat_sensor_enabled === 'boolean') {
     controlState.heat_sensor_enabled = heat_sensor_enabled;
@@ -298,6 +311,16 @@ app.post('/api/control', (req, res) => {
 
   if (typeof ldr_sensor_enabled === 'boolean') {
     controlState.ldr_sensor_enabled = ldr_sensor_enabled;
+  }
+
+  if (typeof relay_1_manual === 'boolean') {
+    controlState.relay_1_manual = relay_1_manual;
+    latestTelemetry.relay_1 = relay_1_manual || (controlState.ldr_sensor_enabled && latestTelemetry.ldr_dark);
+  }
+
+  if (typeof relay_2_manual === 'boolean') {
+    controlState.relay_2_manual = relay_2_manual;
+    latestTelemetry.relay_2 = relay_2_manual || latestTelemetry.fire_detected;
   }
 
   if (typeof battery_capacity_ah === 'number' && battery_capacity_ah >= 0.2 && battery_capacity_ah <= 50) {

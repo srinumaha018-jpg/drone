@@ -31,6 +31,8 @@ const INITIAL_TELEMETRY = {
   ldr_dark: false,
   relay_1: false,
   relay_2: false,
+  relay_1_manual: false,
+  relay_2_manual: false,
   buzzer_on: false,
   red_led: false,
   green_led: false,
@@ -597,31 +599,53 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. Relay 1 and Relay 2 Status */}
+      {/* 7. Relay 1 and Relay 2 Status with Bulb Control */}
       <section className="grid-2">
         <div className="glass-card switch-row">
           <div>
             <div className="section-label" style={{ marginBottom: 4 }}>
-              Relay Channel 1
+              Relay Channel 1 (LEDs)
             </div>
-            <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Live ESP32 Hardware Status</div>
+            <div style={{ fontSize: '0.85rem', color: '#475569' }}>
+              Mode: <strong>{data.ldr_sensor_enabled ? 'Automatic (LDR ON)' : 'Manual (LDR OFF)'}</strong>
+            </div>
           </div>
-          <div className="led-badge">
-            <span className={`led-orb ${isLive && data.relay_1 ? 'green on' : 'grey'}`} />
-            <strong>{isLive ? (data.relay_1 ? 'ON' : 'OFF') : 'OFF'}</strong>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div className="led-badge">
+              <span className={`led-orb ${data.relay_1 ? 'green on' : 'grey'}`} />
+              <strong>{data.relay_1 ? 'ON' : 'OFF'}</strong>
+            </div>
+            <button
+              className={`bulb-btn ${data.relay_1 ? 'on' : 'off'}`}
+              disabled={data.ldr_sensor_enabled}
+              title={data.ldr_sensor_enabled ? 'Turn LDR SENSOR OFF for manual bulb control' : 'Toggle Relay 1'}
+              onClick={() => sendControl({ relay_1_manual: !data.relay_1_manual })}
+            >
+              <span>💡</span>
+              <span>{data.ldr_sensor_enabled ? 'Auto' : data.relay_1_manual ? 'Turn OFF' : 'Turn ON'}</span>
+            </button>
           </div>
         </div>
 
         <div className="glass-card switch-row">
           <div>
             <div className="section-label" style={{ marginBottom: 4 }}>
-              Relay Channel 2
+              Relay Channel 2 (Auxiliary)
             </div>
-            <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Live ESP32 Hardware Status</div>
+            <div style={{ fontSize: '0.85rem', color: '#475569' }}>Live ESP32 Hardware Status</div>
           </div>
-          <div className="led-badge">
-            <span className={`led-orb ${isLive && data.relay_2 ? 'green on' : 'grey'}`} />
-            <strong>{isLive ? (data.relay_2 ? 'ON' : 'OFF') : 'OFF'}</strong>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div className="led-badge">
+              <span className={`led-orb ${data.relay_2 ? 'green on' : 'grey'}`} />
+              <strong>{data.relay_2 ? 'ON' : 'OFF'}</strong>
+            </div>
+            <button
+              className={`bulb-btn ${data.relay_2 ? 'on' : 'off'}`}
+              onClick={() => sendControl({ relay_2_manual: !data.relay_2_manual })}
+            >
+              <span>💡</span>
+              <span>{data.relay_2_manual ? 'Turn OFF' : 'Turn ON'}</span>
+            </button>
           </div>
         </div>
       </section>
@@ -697,14 +721,14 @@ export default function App() {
       {/* 10. Real-Time Telemetry Graphs & Emergency Notification History */}
       <section className="glass-card">
         <div className="section-label">Real-Time Telemetry Graphs</div>
-        <div className="grid-3">
-          <TelemetryChart title="Battery Voltage" unit="V" history={history} field="battery_v" color="#22c55e" stale={!isLive} />
-          <TelemetryChart title="Battery Current" unit="A" history={history} field="current_a" color="#38bdf8" stale={!isLive} />
-          <TelemetryChart title="Estimated Flight Time" unit="min" history={history} field="est_flight_min" color="#a855f7" stale={!isLive} />
-          <TelemetryChart title="Drone Altitude" unit="cm" history={history} field="altitude_cm" color="#38bdf8" stale={!isLive} />
-          <TelemetryChart title="Temperature" unit="°C" history={history} field="temperature_c" color="#ef4444" stale={!isLive} />
-          <TelemetryChart title="MQ Air Quality" unit="ADC" history={history} field="mq_raw" color="#f59e0b" stale={!isLive} />
-          <TelemetryChart title="LDR Light Sensor" unit="ADC" history={history} field="ldr_raw" color="#eab308" stale={!isLive} />
+        <div className="graphs-grid">
+          <TelemetryChart title="Battery Voltage" unit="V" history={history} field="battery_v" color="#16a34a" stale={!isLive} />
+          <TelemetryChart title="Battery Current" unit="A" history={history} field="current_a" color="#0284c7" stale={!isLive} />
+          <TelemetryChart title="Estimated Flight Time" unit="min" history={history} field="est_flight_min" color="#7c3aed" stale={!isLive} />
+          <TelemetryChart title="Drone Altitude" unit="cm" history={history} field="altitude_cm" color="#0284c7" stale={!isLive} />
+          <TelemetryChart title="Temperature" unit="°C" history={history} field="temperature_c" color="#dc2626" stale={!isLive} />
+          <TelemetryChart title="MQ Air Quality" unit="ADC" history={history} field="mq_raw" color="#d97706" stale={!isLive} />
+          <TelemetryChart title="LDR Light Sensor" unit="ADC" history={history} field="ldr_raw" color="#ca8a04" stale={!isLive} />
         </div>
       </section>
 

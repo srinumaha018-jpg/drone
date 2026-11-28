@@ -3,7 +3,7 @@ export default function TelemetryChart({
   unit,
   history,
   field,
-  color = '#38bdf8',
+  color = '#0284c7',
   stale = false,
 }) {
   const points = history
@@ -16,9 +16,9 @@ export default function TelemetryChart({
 
   const latestVal = points.length > 0 ? points[points.length - 1].value : null;
 
-  const width = 320;
-  const height = 88;
-  const pad = 8;
+  const width = 460;
+  const height = 150;
+  const pad = 12;
 
   let pathD = '';
   if (points.length >= 2) {
@@ -37,11 +37,11 @@ export default function TelemetryChart({
   }
 
   return (
-    <div className="chart-card" style={{ opacity: stale ? 0.6 : 1 }}>
+    <div className="chart-card" style={{ opacity: stale ? 0.65 : 1 }}>
       <div className="chart-header">
         <span className="chart-title">{title}</span>
         <span className="chart-current">
-          {latestVal !== null ? `${latestVal} ${unit}` : `Awaiting data`}
+          {latestVal !== null ? `${latestVal} ${unit}` : 'Awaiting data'}
         </span>
       </div>
 
@@ -52,11 +52,32 @@ export default function TelemetryChart({
         role="img"
         aria-label={`${title} real-time graph`}
       >
-        <line x1={pad} y1={height - pad} x2={width - pad} y2={height - pad} stroke="rgba(148,163,184,0.18)" />
+        <line
+          x1={pad}
+          y1={height - pad}
+          x2={width - pad}
+          y2={height - pad}
+          stroke="#cbd5e1"
+        />
+        <line
+          x1={pad}
+          y1={height / 2}
+          x2={width - pad}
+          y2={height / 2}
+          stroke="#e2e8f0"
+          strokeDasharray="4 4"
+        />
         {points.length >= 2 ? (
-          <path d={pathD} fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d={pathD}
+            fill="none"
+            stroke={color}
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         ) : (
-          <text x={width / 2} y={height / 2 + 4} textAnchor="middle" fill="#64748b" fontSize="11">
+          <text x={width / 2} y={height / 2 + 4} textAnchor="middle" fill="#64748b" fontSize="13">
             {points.length === 1 ? 'Collecting next sample...' : 'No samples yet'}
           </text>
         )}

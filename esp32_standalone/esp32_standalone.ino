@@ -55,6 +55,8 @@ bool heatSensorEnabled = true;
 bool ldrSensorEnabled = true;
 bool relay1On = false;
 bool relay2On = false;
+bool relay1Manual = false;
+bool relay2Manual = false;
 float smoothedVoltage = 0.0f;
 bool voltageInitialized = false;
 
@@ -109,8 +111,8 @@ bool readRawFirePin() {
 }
 
 void updateActuators(bool fireDetected, int ldrRaw) {
-  relay1On = ldrSensorEnabled ? (ldrRaw < LDR_DARK_THRESHOLD) : false;
-  relay2On = fireDetected;
+  relay1On = ldrSensorEnabled ? (ldrRaw < LDR_DARK_THRESHOLD) : relay1Manual;
+  relay2On = fireDetected || relay2Manual;
   setRelayPin(RELAY_1_PIN, relay1On);
   setRelayPin(RELAY_2_PIN, relay2On);
 
@@ -184,6 +186,10 @@ void pushTelemetryToBackend() {
       else if (body.indexOf("\"heat_sensor_enabled\":false") >= 0) heatSensorEnabled = false;
       if (body.indexOf("\"ldr_sensor_enabled\":true") >= 0) ldrSensorEnabled = true;
       else if (body.indexOf("\"ldr_sensor_enabled\":false") >= 0) ldrSensorEnabled = false;
+      if (body.indexOf("\"relay_1_manual\":true") >= 0) relay1Manual = true;
+      else if (body.indexOf("\"relay_1_manual\":false") >= 0) relay1Manual = false;
+      if (body.indexOf("\"relay_2_manual\":true") >= 0) relay2Manual = true;
+      else if (body.indexOf("\"relay_2_manual\":false") >= 0) relay2Manual = false;
     }
     ctrl.end();
   }

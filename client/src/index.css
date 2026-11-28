@@ -1,17 +1,16 @@
 :root {
-  --bg: #030712;
-  --bg-accent: #091124;
-  --glass: rgba(13, 20, 38, 0.72);
-  --glass-strong: rgba(15, 23, 42, 0.9);
-  --border: rgba(56, 189, 248, 0.16);
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --cyan: #38bdf8;
-  --neon-green: #22c55e;
-  --amber: #f59e0b;
-  --red: #ef4444;
-  --grey: #475569;
+  --bg: #f1f5f9;
+  --bg-accent: #e0f2fe;
+  --glass: rgba(255, 255, 255, 0.92);
+  --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --cyan: #0284c7;
+  --neon-green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+  --grey: #94a3b8;
 }
 
 * {
@@ -23,9 +22,9 @@
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background:
-    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.11), transparent 38%),
-    radial-gradient(circle at 85% 5%, rgba(34, 197, 94, 0.08), transparent 34%),
-    linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 100%);
+    radial-gradient(circle at 12% 8%, rgba(2, 132, 199, 0.1), transparent 36%),
+    radial-gradient(circle at 88% 6%, rgba(22, 163, 74, 0.08), transparent 34%),
+    linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 35%, #f8fafc 100%);
   color: var(--text);
   min-height: 100vh;
   line-height: 1.45;
@@ -42,17 +41,18 @@ body {
 
 .glass-card {
   background: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(56, 189, 248, 0.32);
+  border-color: #94a3b8;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
 }
 
 /* 1. Header */
@@ -67,10 +67,8 @@ body {
 .brand-title {
   font-size: 1.45rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  background: linear-gradient(90deg, #f8fafc, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.01em;
+  color: #0f172a;
 }
 
 .brand-sub {
@@ -87,8 +85,8 @@ body {
 }
 
 .chip {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  border: 1px solid var(--border);
   padding: 6px 12px;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -113,16 +111,15 @@ body {
 }
 
 .status-pill.connected {
-  color: var(--neon-green);
-  background: rgba(34, 197, 94, 0.14);
-  border-color: rgba(34, 197, 94, 0.45);
-  box-shadow: 0 0 14px rgba(34, 197, 94, 0.18);
+  color: #15803d;
+  background: #dcfce7;
+  border-color: #86efac;
 }
 
 .status-pill.disconnected {
-  color: #fecaca;
-  background: rgba(239, 68, 68, 0.2);
-  border-color: rgba(239, 68, 68, 0.55);
+  color: #b91c1c;
+  background: #fee2e2;
+  border-color: #fca5a5;
   animation: pulseGlow 1.2s infinite alternate;
 }
 
@@ -134,8 +131,8 @@ body {
 }
 
 .disconnect-banner {
-  background: linear-gradient(90deg, rgba(127, 29, 29, 0.78), rgba(69, 10, 10, 0.88));
-  border: 1px solid rgba(239, 68, 68, 0.65);
+  background: #fef2f2;
+  border: 1.5px solid #ef4444;
   border-radius: 12px;
   padding: 13px 18px;
   display: flex;
@@ -143,8 +140,8 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  color: #fee2e2;
-  font-weight: 600;
+  color: #991b1b;
+  font-weight: 700;
 }
 
 /* 2 & 3. Hero Battery + Flight Time */
@@ -152,24 +149,14 @@ body {
   border-width: 1.5px;
 }
 
-.hero-battery.normal {
-  border-color: rgba(34, 197, 94, 0.45);
-}
-
-.hero-battery.warning {
-  border-color: rgba(245, 158, 11, 0.65);
-  box-shadow: 0 0 28px rgba(245, 158, 11, 0.16);
-}
-
-.hero-battery.critical {
-  border-color: rgba(239, 68, 68, 0.75);
-  box-shadow: 0 0 32px rgba(239, 68, 68, 0.25);
-}
+.hero-battery.normal { border-color: #86efac; }
+.hero-battery.warning { border-color: #f59e0b; box-shadow: 0 0 22px rgba(245, 158, 11, 0.14); }
+.hero-battery.critical { border-color: #ef4444; box-shadow: 0 0 26px rgba(239, 68, 68, 0.2); }
 
 .section-label {
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cyan);
   margin-bottom: 10px;
@@ -193,7 +180,7 @@ body {
 .battery-voltage-giant.normal { color: var(--neon-green); }
 .battery-voltage-giant.warning { color: var(--amber); }
 .battery-voltage-giant.critical { color: var(--red); }
-.battery-voltage-giant.unknown { color: var(--muted); }
+.battery-voltage-giant.unknown { color: #64748b; }
 
 .battery-meta-row {
   display: flex;
@@ -211,8 +198,8 @@ body {
 .progress-track {
   width: 100%;
   height: 16px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid var(--border-subtle);
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
   border-radius: 999px;
   overflow: hidden;
   margin-top: 14px;
@@ -265,17 +252,17 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid var(--border-subtle);
+  background: #f8fafc;
+  border: 1px solid var(--border);
   padding: 10px 14px;
   border-radius: 12px;
 }
 
 .capacity-input {
   width: 78px;
-  background: #020617;
+  background: #ffffff;
   color: var(--text);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid #94a3b8;
   border-radius: 8px;
   padding: 6px 8px;
   font-size: 0.9rem;
@@ -289,10 +276,11 @@ body {
   gap: 16px;
 }
 
-.grid-3 {
+/* 2 in a row for large real-time graphs */
+.graphs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 /* Single Switch */
@@ -301,6 +289,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .toggle-btn {
@@ -317,27 +306,54 @@ body {
 }
 
 .toggle-btn.on {
-  background: rgba(34, 197, 94, 0.16);
-  color: var(--neon-green);
-  border-color: rgba(34, 197, 94, 0.55);
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #4ade80;
 }
 
 .toggle-btn.off {
-  background: rgba(71, 85, 105, 0.25);
-  color: #cbd5e1;
-  border-color: rgba(148, 163, 184, 0.35);
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
 }
 
 .disabled-banner {
   margin-top: 12px;
   padding: 12px;
   border-radius: 10px;
-  background: rgba(71, 85, 105, 0.2);
-  border: 1px dashed rgba(148, 163, 184, 0.35);
-  color: #cbd5e1;
+  background: #f1f5f9;
+  border: 1px dashed #94a3b8;
+  color: #475569;
   font-weight: 700;
   text-align: center;
   letter-spacing: 0.04em;
+}
+
+/* Bulb Toggle Button for Relays */
+.bulb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid;
+  transition: all 0.2s ease;
+}
+
+.bulb-btn.on {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #facc15;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+}
+
+.bulb-btn.off {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
 }
 
 /* 6. Emergency Alert + Buzzer */
@@ -346,23 +362,24 @@ body {
 }
 
 .emergency-panel.fire {
-  background: linear-gradient(135deg, rgba(127, 29, 29, 0.72), rgba(69, 10, 10, 0.82));
-  border-color: rgba(239, 68, 68, 0.85);
+  background: #fef2f2;
+  border-color: #ef4444;
   animation: fireFlash 0.9s infinite alternate;
 }
 
 .emergency-panel.safe {
-  border-color: rgba(34, 197, 94, 0.4);
+  background: #f0fdf4;
+  border-color: #86efac;
 }
 
 @keyframes fireFlash {
-  from { box-shadow: 0 0 18px rgba(239, 68, 68, 0.25); }
-  to { box-shadow: 0 0 38px rgba(239, 68, 68, 0.65); }
+  from { box-shadow: 0 0 14px rgba(239, 68, 68, 0.2); }
+  to { box-shadow: 0 0 34px rgba(239, 68, 68, 0.5); }
 }
 
 @keyframes pulseGlow {
   from { opacity: 1; }
-  to { opacity: 0.65; }
+  to { opacity: 0.68; }
 }
 
 .led-strip {
@@ -370,6 +387,7 @@ body {
   align-items: center;
   gap: 18px;
   margin-top: 10px;
+  flex-wrap: wrap;
 }
 
 .led-badge {
@@ -384,30 +402,32 @@ body {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #cbd5e1;
+  border: 1px solid #94a3b8;
 }
 
 .led-orb.green.on {
-  background: var(--neon-green);
-  box-shadow: 0 0 12px var(--neon-green);
+  background: #22c55e;
+  border-color: #16a34a;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
 }
 
 .led-orb.red.on {
-  background: var(--red);
-  box-shadow: 0 0 14px var(--red);
+  background: #ef4444;
+  border-color: #dc2626;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
 }
 
 .led-orb.grey {
-  background: var(--grey);
+  background: #cbd5e1;
 }
 
 /* Buttons */
 .btn {
   padding: 8px 14px;
   border-radius: 9px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
   color: var(--text);
   font-size: 0.83rem;
   font-weight: 600;
@@ -416,44 +436,46 @@ body {
 }
 
 .btn:hover {
-  background: rgba(30, 41, 59, 0.95);
+  background: #f1f5f9;
   border-color: var(--cyan);
 }
 
 .btn.warn {
-  border-color: rgba(245, 158, 11, 0.55);
-  color: #fde68a;
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
 }
 
 .btn.danger {
-  background: rgba(153, 27, 27, 0.75);
-  border-color: rgba(239, 68, 68, 0.75);
-  color: #fff;
+  background: #dc2626;
+  border-color: #b91c1c;
+  color: #ffffff;
 }
 
 /* Charts */
 .chart-card {
-  background: rgba(9, 14, 28, 0.78);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .chart-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 8px;
-  font-size: 0.82rem;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
 }
 
 .chart-title {
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .chart-current {
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text);
 }
 
@@ -486,15 +508,15 @@ body {
   font-weight: 700;
 }
 
-.sev-pill.CRITICAL { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-.sev-pill.WARNING { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
-.sev-pill.INFO { background: rgba(56, 189, 248, 0.2); color: #bae6fd; }
+.sev-pill.CRITICAL { background: #fee2e2; color: #b91c1c; }
+.sev-pill.WARNING { background: #fef3c7; color: #92400e; }
+.sev-pill.INFO { background: #e0f2fe; color: #0369a1; }
 
 /* 14. Emergency Popup Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.82);
+  background: rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -509,14 +531,15 @@ body {
   max-width: 540px;
   border-radius: 18px;
   padding: 26px;
-  background: linear-gradient(160deg, #2a0a0a 0%, #12060a 100%);
+  background: linear-gradient(160deg, #450a0a 0%, #1f0707 100%);
   border: 2px solid #ef4444;
+  color: #ffffff;
   box-shadow: 0 0 48px rgba(239, 68, 68, 0.55);
   animation: modalPop 0.25s ease-out, fireFlash 0.9s infinite alternate;
 }
 
 .modal-card.WARNING {
-  background: linear-gradient(160deg, #271a06 0%, #110c04 100%);
+  background: linear-gradient(160deg, #451a03 0%, #1c0f04 100%);
   border-color: #f59e0b;
   box-shadow: 0 0 38px rgba(245, 158, 11, 0.45);
   animation: modalPop 0.25s ease-out;
@@ -568,7 +591,8 @@ body {
 }
 
 @media (max-width: 768px) {
-  .battery-main {
+  .battery-main,
+  .graphs-grid {
     grid-template-columns: 1fr;
   }
 }
