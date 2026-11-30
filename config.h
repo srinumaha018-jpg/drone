@@ -13,7 +13,7 @@
 
 // Battery Voltage Sensor (ADC pin via voltage divider, e.g. 3S LiPo 12.6V max)
 #define VOLTAGE_PIN 35
-#define VOLTAGE_DIVIDER_RATIO 5.345f  // Calibrated: 11.32V measured -> 12.10V actual
+#define VOLTAGE_DIVIDER_RATIO 5.271f  // Calibrated: 12.27V measured -> 12.10V actual
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 #define BATTERY_WARNING_VOLTS 11.6f
@@ -32,10 +32,11 @@
 #define TEMP_PIN 36
 #define TEMP_THRESHOLD_C 55.0f
 
-// LDR Sensor & Single Relay
-#define LDR_PIN 27
+// LDR Sensor & Two-Channel Relay
+#define LDR_PIN 36                   // VP (GPIO 36, ADC1)
 #define LDR_DARK_THRESHOLD 1500
 #define RELAY_1_PIN 25
+#define RELAY_2_PIN 13
 #define RELAY_ACTIVE_HIGH false      // Most relay modules are active-LOW (LOW = ON, HIGH = OFF)
 
 // Fire / Heat Sensor, Buzzer & Status LEDs
@@ -43,10 +44,10 @@
 #define FIRE_ACTIVE_LOW true
 #define BUZZER_PIN 14
 #define RED_LED_PIN 12
-#define GREEN_LED_PIN 13
+#define GREEN_LED_PIN 2
 
 // MQ Air Quality / Smoke Sensor (e.g., MQ-2 / MQ-135)
-#define MQ_SENSOR_PIN 5
+#define MQ_SENSOR_PIN 39             // VN (GPIO 39, ADC1)
 
 // Render / Express Backend Sync
 #define BACKEND_BASE_URL "https://drone-78an.onrender.com"

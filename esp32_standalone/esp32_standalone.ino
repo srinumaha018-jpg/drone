@@ -18,7 +18,7 @@ const char* DEVICE_ID = "esp32-drone-1";
 #define SAMPLE_COUNT 3
 
 #define VOLTAGE_PIN 35
-#define VOLTAGE_DIVIDER_RATIO 5.345f  // Calibrated: 11.32V measured -> 12.10V actual
+#define VOLTAGE_DIVIDER_RATIO 5.271f  // Calibrated: 12.27V measured -> 12.10V actual
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 
@@ -33,22 +33,25 @@ const char* DEVICE_ID = "esp32-drone-1";
 #define TEMP_PIN 36
 #define TEMP_THRESHOLD_C 55.0f
 
-#define LDR_PIN 27
+#define LDR_PIN 36                   // VP (GPIO 36, ADC1)
 #define LDR_DARK_THRESHOLD 1500
 #define RELAY_1_PIN 25
+#define RELAY_2_PIN 13
 #define RELAY_ACTIVE_HIGH false      // Most relay modules are active-LOW (LOW = ON, HIGH = OFF)
 
 #define FIRE_SENSOR_PIN 26
 #define FIRE_ACTIVE_LOW true
 #define BUZZER_PIN 14
 #define RED_LED_PIN 12
-#define GREEN_LED_PIN 13
+#define GREEN_LED_PIN 2
 
-#define MQ_SENSOR_PIN 5
+#define MQ_SENSOR_PIN 39             // VN (GPIO 39, ADC1)
 
 WebServer server(80);
 unsigned long lastWifiCheckMs = 0;
 unsigned long lastCloudPushMs = 0;
+unsigned long lastSerialPrintMs = 0;
+unsigned long lastEchoDurationUs = 0;
 
 bool heatSensorEnabled = true;
 bool ldrSensorEnabled = false;
@@ -71,6 +74,7 @@ float measureAltitudeCm() {
     digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
     digitalWrite(TRIG_PIN, LOW);
     unsigned long duration = pulseIn(ECHO_PIN, HIGH, ECHO_TIMEOUT_US);
+    lastEchoDurationUs = duration;
     if (duration > 0) {
       float cm = (duration * 0.0343f) / 2.0f;
       if (cm <= MAX_DISTANCE_CM) { sum += cm; validSamples++; }
@@ -112,8 +116,9 @@ bool readRawFirePin() {
 void updateActuators(bool fireDetected, int ldrRaw) {
   bool isDark = (ldrRaw > 20 && ldrRaw < LDR_DARK_THRESHOLD);
   relay1On = ldrSensorEnabled ? isDark : relay1Manual;
-  relay2On = false;
+  relay2On = fireDetected || relay2Manual;
   setRelayPin(RELAY_1_PIN, relay1On);
+  setRelayPin(RELAY_2_PIN, relay2On);
 
   digitalWrite(BUZZER_PIN, fireDetected ? HIGH : LOW);
   digitalWrite(RED_LED_PIN, fireDetected ? HIGH : LOW);
@@ -211,8 +216,11 @@ void setup() {
   Serial.begin(115200);
   pinMode(TRIG_PIN, OUTPUT); pinMode(ECHO_PIN, INPUT); digitalWrite(TRIG_PIN, LOW);
   setRelayPin(RELAY_1_PIN, false);
+  setRelayPin(RELAY_2_PIN, false);
   pinMode(RELAY_1_PIN, OUTPUT);
+  pinMode(RELAY_2_PIN, OUTPUT);
   setRelayPin(RELAY_1_PIN, false);
+  setRelayPin(RELAY_2_PIN, false);
   pinMode(FIRE_SENSOR_PIN, INPUT_PULLUP);
   pinMode(BUZZER_PIN, OUTPUT); pinMode(RED_LED_PIN, OUTPUT); pinMode(GREEN_LED_PIN, OUTPUT);
 
@@ -242,6 +250,18 @@ void loop() {
   bool fire = heatSensorEnabled && (readRawFirePin() || (tempValid && tempC >= TEMP_THRESHOLD_C));
   updateActuators(fire, analogRead(LDR_PIN));
   server.handleClient();
+
+  if (millis() - lastSerialPrintMs >= 1000) {
+    lastSerialPrintMs = millis();
+    float cm = measureAltitudeCm();
+    int ldrRaw = analogRead(LDR_PIN);
+    int mqRaw = analogRead(MQ_SENSOR_PIN);
+    Serial.printf(
+      "[SENSORS] Echo: %lu us | Alt: %.1f cm | Volt: %.2f V | LDR(GPIO%d): %d | MQ(GPIO%d): %d | Fire: %s | Relay1: %s\n",
+      lastEchoDurationUs, cm, smoothedVoltage, LDR_PIN, ldrRaw, MQ_SENSOR_PIN, mqRaw,
+      fire ? "YES" : "NO", relay1On ? "ON" : "OFF"
+    );
+  }
 
   if (millis() - lastCloudPushMs >= 1000) {
     lastCloudPushMs = millis();
