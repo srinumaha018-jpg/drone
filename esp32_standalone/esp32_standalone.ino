@@ -14,11 +14,11 @@ const char* DEVICE_ID = "esp32-drone-1";
 #define TRIG_PIN 33
 #define ECHO_PIN 32
 #define MAX_DISTANCE_CM 400.0f
-#define ECHO_TIMEOUT_US 25000UL
+#define ECHO_TIMEOUT_US 30000UL
 #define SAMPLE_COUNT 3
 
 #define VOLTAGE_PIN 35
-#define VOLTAGE_DIVIDER_RATIO 5.365f  // Calibrated: 11.37V measured -> 12.20V actual
+#define VOLTAGE_DIVIDER_RATIO 5.345f  // Calibrated: 11.32V measured -> 12.10V actual
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 
@@ -36,7 +36,7 @@ const char* DEVICE_ID = "esp32-drone-1";
 #define LDR_PIN 27
 #define LDR_DARK_THRESHOLD 1500
 #define RELAY_1_PIN 25
-#define RELAY_ACTIVE_HIGH true
+#define RELAY_ACTIVE_HIGH false      // Most relay modules are active-LOW (LOW = ON, HIGH = OFF)
 
 #define FIRE_SENSOR_PIN 26
 #define FIRE_ACTIVE_LOW true
@@ -51,7 +51,7 @@ unsigned long lastWifiCheckMs = 0;
 unsigned long lastCloudPushMs = 0;
 
 bool heatSensorEnabled = true;
-bool ldrSensorEnabled = true;
+bool ldrSensorEnabled = false;
 bool relay1On = false;
 bool relay2On = false;
 bool relay1Manual = false;
@@ -75,7 +75,7 @@ float measureAltitudeCm() {
       float cm = (duration * 0.0343f) / 2.0f;
       if (cm <= MAX_DISTANCE_CM) { sum += cm; validSamples++; }
     }
-    if (i + 1 < SAMPLE_COUNT) delay(15);
+    if (i + 1 < SAMPLE_COUNT) delay(30);
   }
   return validSamples == 0 ? -1.0f : (sum / validSamples);
 }
@@ -110,7 +110,8 @@ bool readRawFirePin() {
 }
 
 void updateActuators(bool fireDetected, int ldrRaw) {
-  relay1On = ldrSensorEnabled ? (ldrRaw < LDR_DARK_THRESHOLD) : relay1Manual;
+  bool isDark = (ldrRaw > 20 && ldrRaw < LDR_DARK_THRESHOLD);
+  relay1On = ldrSensorEnabled ? isDark : relay1Manual;
   relay2On = false;
   setRelayPin(RELAY_1_PIN, relay1On);
 
@@ -169,6 +170,7 @@ void pushTelemetryToBackend() {
   if (strlen(BACKEND_BASE_URL) == 0 || WiFi.status() != WL_CONNECTED) return;
   char json[720];
   buildTelemetryJson(json, sizeof(json));
+  Serial.println(json);
   HTTPClient http;
   http.begin(String(BACKEND_BASE_URL) + "/api/telemetry");
   http.addHeader("Content-Type", "application/json");
@@ -208,7 +210,9 @@ void connectWiFi() {
 void setup() {
   Serial.begin(115200);
   pinMode(TRIG_PIN, OUTPUT); pinMode(ECHO_PIN, INPUT); digitalWrite(TRIG_PIN, LOW);
+  setRelayPin(RELAY_1_PIN, false);
   pinMode(RELAY_1_PIN, OUTPUT);
+  setRelayPin(RELAY_1_PIN, false);
   pinMode(FIRE_SENSOR_PIN, INPUT_PULLUP);
   pinMode(BUZZER_PIN, OUTPUT); pinMode(RED_LED_PIN, OUTPUT); pinMode(GREEN_LED_PIN, OUTPUT);
 

@@ -10,7 +10,7 @@ unsigned long lastCloudPushMs = 0;
 
 // Sensor enable toggles (ONLY ONE switch per sensor)
 bool heatSensorEnabled = true;
-bool ldrSensorEnabled = true;
+bool ldrSensorEnabled = false;
 
 // Two-channel relay states
 bool relay1On = false;
@@ -45,7 +45,7 @@ float measureAltitudeCm() {
         validSamples++;
       }
     }
-    if (i + 1 < SAMPLE_COUNT) delay(15);
+    if (i + 1 < SAMPLE_COUNT) delay(30);
   }
 
   return validSamples == 0 ? -1.0f : (sum / validSamples);
@@ -101,7 +101,7 @@ bool readRawFirePin() {
 void updateActuators(bool fireDetected, int ldrRaw) {
   // Relay 1: Automatic when LDR sensor is ON, Manual when LDR sensor is OFF
   if (ldrSensorEnabled) {
-    relay1On = (ldrRaw < LDR_DARK_THRESHOLD);
+    relay1On = (ldrRaw > 20 && ldrRaw < LDR_DARK_THRESHOLD);
   } else {
     relay1On = relay1Manual;
   }
@@ -262,7 +262,9 @@ void setup() {
   pinMode(ECHO_PIN, INPUT);
   digitalWrite(TRIG_PIN, LOW);
 
+  setRelayPin(RELAY_1_PIN, false);
   pinMode(RELAY_1_PIN, OUTPUT);
+  setRelayPin(RELAY_1_PIN, false);
   pinMode(FIRE_SENSOR_PIN, INPUT_PULLUP);
   pinMode(BUZZER_PIN, OUTPUT);
   pinMode(RED_LED_PIN, OUTPUT);

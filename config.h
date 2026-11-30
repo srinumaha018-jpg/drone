@@ -8,12 +8,12 @@
 #define TRIG_PIN 33
 #define ECHO_PIN 32
 #define MAX_DISTANCE_CM 400.0f
-#define ECHO_TIMEOUT_US 25000UL
+#define ECHO_TIMEOUT_US 30000UL
 #define SAMPLE_COUNT 3
 
 // Battery Voltage Sensor (ADC pin via voltage divider, e.g. 3S LiPo 12.6V max)
 #define VOLTAGE_PIN 35
-#define VOLTAGE_DIVIDER_RATIO 5.365f  // Calibrated: 11.37V measured -> 12.20V actual
+#define VOLTAGE_DIVIDER_RATIO 5.345f  // Calibrated: 11.32V measured -> 12.10V actual
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 #define BATTERY_WARNING_VOLTS 11.6f
@@ -36,7 +36,7 @@
 #define LDR_PIN 27
 #define LDR_DARK_THRESHOLD 1500
 #define RELAY_1_PIN 25
-#define RELAY_ACTIVE_HIGH true
+#define RELAY_ACTIVE_HIGH false      // Most relay modules are active-LOW (LOW = ON, HIGH = OFF)
 
 // Fire / Heat Sensor, Buzzer & Status LEDs
 #define FIRE_SENSOR_PIN 26

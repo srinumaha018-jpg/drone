@@ -23,7 +23,7 @@ app.use(express.json());
 // Only ONE switch for Heat Sensor and ONE switch for LDR Sensor, plus Relay bulb toggles
 let controlState = {
   heat_sensor_enabled: true,
-  ldr_sensor_enabled: true,
+  ldr_sensor_enabled: false,
   relay_1_manual: false,
   relay_2_manual: false,
 };
