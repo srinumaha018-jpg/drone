@@ -29,7 +29,7 @@ let controlState = {
 };
 
 let settings = {
-  battery_capacity_ah: 2.2, // Configurable 3S LiPo capacity (Ah)
+  battery_capacity_ah: 4.5, // Configurable 3S LiPo capacity (4500 mAh = 4.5 Ah)
   temp_threshold_c: DEFAULT_TEMP_THRESHOLD_C,
   low_flight_min_threshold: 3.0,
 };

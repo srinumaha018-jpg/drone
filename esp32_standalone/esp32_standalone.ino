@@ -18,7 +18,7 @@ const char* DEVICE_ID = "esp32-drone-1";
 #define SAMPLE_COUNT 3
 
 #define VOLTAGE_PIN 35
-#define VOLTAGE_DIVIDER_RATIO 5.0f
+#define VOLTAGE_DIVIDER_RATIO 5.365f  // Calibrated: 11.37V measured -> 12.20V actual
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 

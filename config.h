@@ -13,7 +13,7 @@
 
 // Battery Voltage Sensor (ADC pin via voltage divider, e.g. 3S LiPo 12.6V max)
 #define VOLTAGE_PIN 35
-#define VOLTAGE_DIVIDER_RATIO 5.0f
+#define VOLTAGE_DIVIDER_RATIO 5.365f  // Calibrated: 11.37V measured -> 12.20V actual
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 #define BATTERY_WARNING_VOLTS 11.6f

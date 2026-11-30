@@ -43,7 +43,7 @@ const INITIAL_TELEMETRY = {
   device_id: 'esp32-drone-1',
   received_at: null,
   settings: {
-    battery_capacity_ah: 2.2,
+    battery_capacity_ah: 4.5,
     temp_threshold_c: 55.0,
     low_flight_min_threshold: 3.0,
   },
@@ -52,7 +52,7 @@ const INITIAL_TELEMETRY = {
 export default function App() {
   const [data, setData] = useState(INITIAL_TELEMETRY);
   const [history, setHistory] = useState([]);
-  const [capacityInput, setCapacityInput] = useState('2.2');
+  const [capacityInput, setCapacityInput] = useState('4.5');
   const [fetchError, setFetchError] = useState('');
 
   // Audio alarm state
