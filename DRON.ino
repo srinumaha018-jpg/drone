@@ -106,10 +106,7 @@ void updateActuators(bool fireDetected, int ldrRaw) {
     relay1On = relay1Manual;
   }
   setRelayPin(RELAY_1_PIN, relay1On);
-
-  // Relay 2: Fire emergency or manual bulb toggle
-  relay2On = fireDetected || relay2Manual;
-  setRelayPin(RELAY_2_PIN, relay2On);
+  relay2On = false;
 
   // Physical buzzer & status LEDs
   if (fireDetected) {
@@ -266,14 +263,12 @@ void setup() {
   digitalWrite(TRIG_PIN, LOW);
 
   pinMode(RELAY_1_PIN, OUTPUT);
-  pinMode(RELAY_2_PIN, OUTPUT);
   pinMode(FIRE_SENSOR_PIN, INPUT_PULLUP);
   pinMode(BUZZER_PIN, OUTPUT);
   pinMode(RED_LED_PIN, OUTPUT);
   pinMode(GREEN_LED_PIN, OUTPUT);
 
   setRelayPin(RELAY_1_PIN, false);
-  setRelayPin(RELAY_2_PIN, false);
   digitalWrite(BUZZER_PIN, LOW);
   digitalWrite(RED_LED_PIN, LOW);
   digitalWrite(GREEN_LED_PIN, HIGH);

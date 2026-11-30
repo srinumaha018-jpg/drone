@@ -11,20 +11,20 @@ const char* BACKEND_BASE_URL = "https://drone-78an.onrender.com";
 const char* DEVICE_ID = "esp32-drone-1";
 
 // ---------------- Pin Definitions ----------------
-#define TRIG_PIN 5
-#define ECHO_PIN 18
+#define TRIG_PIN 33
+#define ECHO_PIN 32
 #define MAX_DISTANCE_CM 400.0f
 #define ECHO_TIMEOUT_US 25000UL
 #define SAMPLE_COUNT 3
 
-#define VOLTAGE_PIN 34
+#define VOLTAGE_PIN 35
 #define VOLTAGE_DIVIDER_RATIO 5.0f
 #define ADC_REF_VOLTAGE 3.3f
 #define ADC_MAX_VALUE 4095.0f
 
 // Optional Current Sensor (set HAS_CURRENT_SENSOR true when wired)
 #define HAS_CURRENT_SENSOR false
-#define CURRENT_PIN 33
+#define CURRENT_PIN 34
 #define CURRENT_ZERO_V 1.65f
 #define CURRENT_V_PER_AMP 0.066f
 
@@ -33,19 +33,18 @@ const char* DEVICE_ID = "esp32-drone-1";
 #define TEMP_PIN 36
 #define TEMP_THRESHOLD_C 55.0f
 
-#define LDR_PIN 35
+#define LDR_PIN 27
 #define LDR_DARK_THRESHOLD 1500
-#define RELAY_1_PIN 26
-#define RELAY_2_PIN 13
+#define RELAY_1_PIN 25
 #define RELAY_ACTIVE_HIGH true
 
-#define FIRE_SENSOR_PIN 27
+#define FIRE_SENSOR_PIN 26
 #define FIRE_ACTIVE_LOW true
-#define BUZZER_PIN 25
-#define RED_LED_PIN 14
-#define GREEN_LED_PIN 12
+#define BUZZER_PIN 14
+#define RED_LED_PIN 12
+#define GREEN_LED_PIN 13
 
-#define MQ_SENSOR_PIN 32
+#define MQ_SENSOR_PIN 5
 
 WebServer server(80);
 unsigned long lastWifiCheckMs = 0;
@@ -112,9 +111,8 @@ bool readRawFirePin() {
 
 void updateActuators(bool fireDetected, int ldrRaw) {
   relay1On = ldrSensorEnabled ? (ldrRaw < LDR_DARK_THRESHOLD) : relay1Manual;
-  relay2On = fireDetected || relay2Manual;
+  relay2On = false;
   setRelayPin(RELAY_1_PIN, relay1On);
-  setRelayPin(RELAY_2_PIN, relay2On);
 
   digitalWrite(BUZZER_PIN, fireDetected ? HIGH : LOW);
   digitalWrite(RED_LED_PIN, fireDetected ? HIGH : LOW);
@@ -210,12 +208,11 @@ void connectWiFi() {
 void setup() {
   Serial.begin(115200);
   pinMode(TRIG_PIN, OUTPUT); pinMode(ECHO_PIN, INPUT); digitalWrite(TRIG_PIN, LOW);
-  pinMode(RELAY_1_PIN, OUTPUT); pinMode(RELAY_2_PIN, OUTPUT);
+  pinMode(RELAY_1_PIN, OUTPUT);
   pinMode(FIRE_SENSOR_PIN, INPUT_PULLUP);
   pinMode(BUZZER_PIN, OUTPUT); pinMode(RED_LED_PIN, OUTPUT); pinMode(GREEN_LED_PIN, OUTPUT);
 
   setRelayPin(RELAY_1_PIN, false);
-  setRelayPin(RELAY_2_PIN, false);
   digitalWrite(BUZZER_PIN, LOW); digitalWrite(RED_LED_PIN, LOW); digitalWrite(GREEN_LED_PIN, HIGH);
 
   smoothedVoltage = readBatteryVoltage();

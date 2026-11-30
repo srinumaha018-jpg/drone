@@ -599,54 +599,30 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. Relay 1 and Relay 2 Status with Bulb Control */}
-      <section className="grid-2">
-        <div className="glass-card switch-row">
-          <div>
-            <div className="section-label" style={{ marginBottom: 4 }}>
-              Relay Channel 1 (LEDs)
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#475569' }}>
-              Mode: <strong>{data.ldr_sensor_enabled ? 'Automatic (LDR ON)' : 'Manual (LDR OFF)'}</strong>
-            </div>
+      {/* 7. Relay 1 Status with Bulb Control */}
+      <section className="glass-card switch-row">
+        <div>
+          <div className="section-label" style={{ marginBottom: 4 }}>
+            Relay Channel 1 (GPIO 25 • LEDs)
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div className="led-badge">
-              <span className={`led-orb ${data.relay_1 ? 'green on' : 'grey'}`} />
-              <strong>{data.relay_1 ? 'ON' : 'OFF'}</strong>
-            </div>
-            <button
-              className={`bulb-btn ${data.relay_1 ? 'on' : 'off'}`}
-              disabled={data.ldr_sensor_enabled}
-              title={data.ldr_sensor_enabled ? 'Turn LDR SENSOR OFF for manual bulb control' : 'Toggle Relay 1'}
-              onClick={() => sendControl({ relay_1_manual: !data.relay_1_manual })}
-            >
-              <span>💡</span>
-              <span>{data.ldr_sensor_enabled ? 'Auto' : data.relay_1_manual ? 'Turn OFF' : 'Turn ON'}</span>
-            </button>
+          <div style={{ fontSize: '0.85rem', color: '#475569' }}>
+            Mode: <strong>{data.ldr_sensor_enabled ? 'Automatic (LDR ON)' : 'Manual (LDR OFF)'}</strong>
           </div>
         </div>
-
-        <div className="glass-card switch-row">
-          <div>
-            <div className="section-label" style={{ marginBottom: 4 }}>
-              Relay Channel 2 (Auxiliary)
-            </div>
-            <div style={{ fontSize: '0.85rem', color: '#475569' }}>Live ESP32 Hardware Status</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="led-badge">
+            <span className={`led-orb ${data.relay_1 ? 'green on' : 'grey'}`} />
+            <strong>{data.relay_1 ? 'ON' : 'OFF'}</strong>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div className="led-badge">
-              <span className={`led-orb ${data.relay_2 ? 'green on' : 'grey'}`} />
-              <strong>{data.relay_2 ? 'ON' : 'OFF'}</strong>
-            </div>
-            <button
-              className={`bulb-btn ${data.relay_2 ? 'on' : 'off'}`}
-              onClick={() => sendControl({ relay_2_manual: !data.relay_2_manual })}
-            >
-              <span>💡</span>
-              <span>{data.relay_2_manual ? 'Turn OFF' : 'Turn ON'}</span>
-            </button>
-          </div>
+          <button
+            className={`bulb-btn ${data.relay_1 ? 'on' : 'off'}`}
+            disabled={data.ldr_sensor_enabled}
+            title={data.ldr_sensor_enabled ? 'Turn LDR SENSOR OFF for manual bulb control' : 'Toggle Relay 1'}
+            onClick={() => sendControl({ relay_1_manual: !data.relay_1_manual })}
+          >
+            <span>💡</span>
+            <span>{data.ldr_sensor_enabled ? 'Auto' : data.relay_1_manual ? 'Turn OFF' : 'Turn ON'}</span>
+          </button>
         </div>
       </section>
 
